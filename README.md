@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next.js + Terraform + Vercel Demo
 
-## Getting Started
+This project demonstrates how to deploy a Next.js application to Vercel using Terraform for Infrastructure as Code (IaC).
 
-First, run the development server:
+## 🚀 What's Inside
+
+- **Next.js 15.5.3** - React framework for production
+- **Tailwind CSS v4** - Utility-first CSS framework
+- **Terraform** - Infrastructure as Code tool
+- **Vercel Provider** - Deploy to Vercel via Terraform
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Terraform](https://www.terraform.io/downloads) (v1.0 or higher)
+- [Git](https://git-scm.com/)
+- [Vercel Account](https://vercel.com/) with API token
+
+## 🛠️ Setup Instructions
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/omkarkhoche3448/terraform.git
+cd terraform
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Set Up Vercel API Token
+
+1. Go to [Vercel Dashboard](https://vercel.com/account/tokens)
+2. Create a new API token
+3. Set the environment variable:
+
+```powershell
+# Windows PowerShell
+$env:TF_VAR_vercel_api_token="your-vercel-api-token-here"
+
+# Linux/Mac
+export TF_VAR_vercel_api_token="your-vercel-api-token-here"
+```
+
+### 4. Deploy with Terraform
+
+```bash
+# Navigate to terraform directory
+cd terraform
+
+# Initialize Terraform
+terraform init
+
+# Preview changes
+terraform plan
+
+# Apply changes
+terraform apply
+```
+
+Type `yes` when prompted to confirm the deployment.
+
+## 🎯 Try the Demo
+
+### Local Development
+
+Run the Next.js development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Production Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project is automatically deployed to Vercel via Terraform. After running `terraform apply`, you'll get a live URL.
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+terraform/
+├── package.json          # Node.js dependencies
+├── .gitignore            # Git ignore rules
+├── terraform/            # Terraform configuration
+│   ├── main.tf          # Main Terraform config
+│   └── .terraform/      # Terraform working files
+├── pages/               # Next.js pages (if exists)
+├── components/          # React components (if exists)
+└── README.md           # This file
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Deploy on Vercel
+## 🌐 Terraform Resources
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project creates:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Vercel Project** - Connected to GitHub repository
+- **Vercel Deployment** - Production deployment from local files
+
+## 📚 Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Terraform Vercel Provider](https://registry.terraform.io/providers/vercel/vercel/latest/docs)
+- [Vercel Documentation](https://vercel.com/docs)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+## 🚨 Important Notes
+
+- Never commit `.env` files or API tokens to version control
+- The `terraform/` directory is gitignored for security
+- Vercel deployments are managed through Terraform state
+
+## 🔒 Security
+
+- API tokens are handled via environment variables
+- Terraform state files are excluded from version control
+- Sensitive variables are marked as `sensitive = true`
+
+
+This project is open source and available under the MIT License.
+
+## 🆘 Troubleshooting
+
+### Common Issues
+
+1. **NEXT_NO_VERSION Error**
+   - Ensure `package.json` exists in the root directory
+   - Check that Next.js is in dependencies
+
+2. **Terraform Init Fails**
+   - Run `terraform init` from the `terraform/` directory
+   - Check internet connection for provider download
+
+3. **Deployment Fails**
+   - Verify Vercel API token is set correctly
+   - Ensure GitHub repository exists and is accessible
+
+## 📞 Support
+
+If you encounter any issues, please:
+1. Check the troubleshooting section
+2. Review Terraform and Vercel documentation
+3. Open an issue on GitHub
+
+---
+
+**Happy coding! 🎉**
